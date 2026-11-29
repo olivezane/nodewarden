@@ -118,7 +118,7 @@
 }
 
 :root[data-theme='dark'] .mobile-sidebar-mask,
-:root[data-theme='dark'] .dialog-mask {
+:root[data-theme='dark'] dialog.dialog-card::backdrop {
   background: var(--overlay-strong);
 }
 
@@ -169,7 +169,7 @@
 }
 
 /* ── dark mode backdrop-filter ── */
-:root[data-theme='dark'] .dialog-mask {
+:root[data-theme='dark'] dialog.dialog-card::backdrop {
   backdrop-filter: blur(8px) brightness(0.7);
   -webkit-backdrop-filter: blur(8px) brightness(0.7);
 }

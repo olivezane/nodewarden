@@ -940,12 +940,12 @@ export const DEMO_AUDIT_LOGS: AuditLogEntry[] = [
   },
 ];
 
-function cloneJson<T>(value: T): T {
-  return JSON.parse(JSON.stringify(value)) as T;
+function cloneValue<T>(value: T): T {
+  return structuredClone(value);
 }
 
 export function createDemoBackupSettings(): AdminBackupSettings {
-  return cloneJson(DEMO_BACKUP_SETTINGS);
+  return cloneValue(DEMO_BACKUP_SETTINGS);
 }
 
 function createDemoId(prefix: string): string {
@@ -1107,8 +1107,8 @@ function sendFromDraft(draft: SendDraft, current?: Send | null): Send {
 
 function resetDemoVaultState(state: DemoRouteState): void {
   state.setFolders(DEMO_FOLDERS.map((folder) => ({ ...folder })));
-  state.setCiphers(DEMO_CIPHERS.map((cipher) => cloneJson(cipher)));
-  state.setSends(DEMO_SENDS.map((send) => cloneJson(send)));
+  state.setCiphers(DEMO_CIPHERS.map((cipher) => cloneValue(cipher)));
+  state.setSends(DEMO_SENDS.map((send) => cloneValue(send)));
   state.setBackupSettings(createDemoBackupSettings());
 }
 
@@ -1585,7 +1585,7 @@ export function createDemoMainRoutesProps(base: AppMainRoutesProps, notify: Noti
     },
     onLoadBackupSettings: async () => state.backupSettings,
     onSaveBackupSettings: async (_masterPassword: string, settings) => {
-      const next = cloneJson(settings);
+      const next = cloneValue(settings);
       state.setBackupSettings(next);
       notify('success', t('txt_backup_settings_saved'));
       return next;

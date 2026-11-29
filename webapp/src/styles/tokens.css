@@ -86,9 +86,19 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
+
+  /* Follow the system scheme until App.tsx sets an explicit theme. */
+  color-scheme: light dark;
+}
+
+/* Keep native UI (scrollbars, form controls, canvas) in sync with the applied theme
+   even before/without the inline color-scheme set by App.tsx. */
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --bg-accent: #0a0e13;
   --panel: #151b24;
   --panel-soft: #111720;

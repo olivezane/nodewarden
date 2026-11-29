@@ -813,14 +813,26 @@ select.input.duplicate-mode-toolbar-select {
 }
 
 .detail-col > .card {
+  --stagger-step: 40ms;
   animation: surface-enter 280ms var(--ease-out-soft) both;
 }
 
-.detail-col > .card:nth-of-type(1) { animation-delay: 0ms; }
-.detail-col > .card:nth-of-type(2) { animation-delay: 40ms; }
-.detail-col > .card:nth-of-type(3) { animation-delay: 80ms; }
-.detail-col > .card:nth-of-type(4) { animation-delay: 120ms; }
-.detail-col > .card:nth-of-type(5) { animation-delay: 160ms; }
+/* Literal time in @supports: a var() reference always parses as valid and would
+   make the feature check return true in browsers without sibling-index(). */
+@supports (animation-delay: calc(sibling-index() * 0.1s)) {
+  .detail-col > .card {
+    animation-delay: calc((sibling-index() - 1) * var(--stagger-step));
+  }
+}
+
+/* Gate the fixed-count fallback so its :nth-of-type() specificity cannot win over sibling-index(). */
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+  .detail-col > .card:nth-of-type(1) { animation-delay: 0ms; }
+  .detail-col > .card:nth-of-type(2) { animation-delay: 40ms; }
+  .detail-col > .card:nth-of-type(3) { animation-delay: 80ms; }
+  .detail-col > .card:nth-of-type(4) { animation-delay: 120ms; }
+  .detail-col > .card:nth-of-type(5) { animation-delay: 160ms; }
+}
 
 .detail-switch-stage {
   animation: fade-in 160ms var(--ease-out-soft) both;
@@ -889,7 +901,7 @@ select.input.duplicate-mode-toolbar-select {
   border-bottom: none;
 }
 
-.password-history-dialog {
+dialog.dialog-card.password-history-dialog {
   @apply w-[min(560px,calc(100vw-32px))];
 }
 
@@ -993,8 +1005,7 @@ select.input.duplicate-mode-toolbar-select {
   color: #0f172a;
 }
 
-.dialog-mask.totp-scan-mask {
-  @apply grid place-items-center p-5;
+dialog.dialog-card.totp-scan-dialog::backdrop {
   background: rgba(15, 23, 42, 0.78);
 }
 

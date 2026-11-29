@@ -156,7 +156,7 @@ export default function DomainRulesPage(props: DomainRulesPageProps) {
   }, [props.rules]);
 
   const sortedGlobals = useMemo(() => {
-    return [...(props.rules?.globalEquivalentDomains || [])].sort((a, b) => {
+    return (props.rules?.globalEquivalentDomains || []).toSorted((a, b) => {
       const aKey = a.domains[0] || '';
       const bKey = b.domains[0] || '';
       return aKey.localeCompare(bKey, undefined, { sensitivity: 'base' });

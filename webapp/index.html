@@ -19,6 +19,7 @@
     <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -27,6 +28,11 @@
 
     <title>NodeWarden</title>
     <style>
+      html {
+        /* Adapt native UI (canvas, scrollbars, form controls) before the app boots. */
+        color-scheme: light dark;
+      }
+
       html,
       body,
       #root {
@@ -64,6 +70,25 @@
         width: 74px;
         height: 58px;
         object-fit: contain;
+      }
+
+      /* Avoid a light flash for users whose system prefers dark before React mounts. */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0a0e13;
+          color: #e2e8f0;
+        }
+
+        .boot-card {
+          border-color: rgba(148, 163, 184, 0.16);
+          background: #151b24;
+          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .boot-line {
+          background: linear-gradient(90deg, #1e293b, #334155, #1e293b);
+          background-size: 180% 100%;
+        }
       }
 
       .boot-line {

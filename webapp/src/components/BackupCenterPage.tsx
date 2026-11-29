@@ -410,7 +410,7 @@ export default function BackupCenterPage(props: BackupCenterPageProps) {
       const browser = await props.onListRemoteBackups(destinationId, path);
       const nextBrowser = {
         ...browser,
-        items: browser.items.slice().sort(compareRemoteItems),
+        items: browser.items.toSorted(compareRemoteItems),
       };
       setRemoteBrowserCache((current) => ({ ...current, [cacheKey]: nextBrowser }));
       setRemoteBrowserPageByKey((current) => ({ ...current, [cacheKey]: 1 }));

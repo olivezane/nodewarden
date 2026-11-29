@@ -28,11 +28,6 @@ body {
   transition: background-color var(--dur-medium) var(--ease-smooth), color var(--dur-medium) var(--ease-smooth);
 }
 
-body.dialog-open {
-  @apply overflow-hidden;
-  overscroll-behavior: contain;
-}
-
 h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: 0;

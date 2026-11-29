@@ -1,10 +1,26 @@
-.dialog-mask {
-  @apply fixed inset-0 grid h-dvh w-screen place-items-center p-5 opacity-0;
+/* Native <dialog> modal: the element itself is the card, ::backdrop is the scrim.
+   The browser supplies the top layer, focus containment, Esc handling and the inert page. */
+dialog.dialog-card {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(500px, calc(100vw - 40px));
+  max-width: calc(100vw - 40px);
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+  color: var(--text);
+  /* MANDATORY: stops scroll gestures inside the dialog from chaining to the page. */
+  overscroll-behavior: contain;
+}
+
+dialog.dialog-card::backdrop {
   background: rgba(15, 23, 42, 0.5);
-  z-index: 1200;
-  animation: fade-in var(--dur-medium) var(--ease-smooth) both;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
+  /* MANDATORY: ::backdrop is not a scroll container by default and would ignore overscroll-behavior. */
+  overflow: hidden;
+  overscroll-behavior: contain;
+  animation: fade-in var(--dur-medium) var(--ease-smooth) both;
 }
 
 .dialog-card {
@@ -16,7 +32,7 @@
   animation: dialog-in 240ms var(--ease-out-strong) both;
 }
 
-.dialog-mask.warning {
+dialog.dialog-card.warning::backdrop {
   background:
     radial-gradient(circle at top, rgba(255, 237, 213, 0.32), transparent 34%),
     linear-gradient(180deg, rgba(127, 29, 29, 0.36), rgba(15, 23, 42, 0.72));
@@ -52,8 +68,8 @@
   color: #b91c1c;
 }
 
-.dialog-mask.closing {
-  animation: fade-out 220ms var(--ease-smooth) both;
+dialog.dialog-card.closing::backdrop {
+  animation: backdrop-out 220ms var(--ease-smooth) both;
 }
 
 .dialog-card.closing {
