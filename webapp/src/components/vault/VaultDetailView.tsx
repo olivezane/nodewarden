@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { AlertTriangle, Archive, Clipboard, Download, Eye, EyeOff, ExternalLink, Folder, Paperclip, Pencil, RefreshCw, RotateCcw, ShieldCheck, ShieldAlert, Trash2, X } from 'lucide-preact';
 import Modal from '@/components/Modal';
+import { looksLikeCipherString } from '@/lib/app-support';
 import type { TotpCodeResult } from '@/lib/crypto';
 import { checkPasswordLeaked, type PasswordBreachResult } from '@/lib/password-security';
 import type { Cipher } from '@/lib/types';
@@ -276,20 +277,22 @@ export default function VaultDetailView(props: VaultDetailViewProps) {
               {(props.selectedCipher.login?.uris || []).map((uri, index) => {
                 const value = uri.decUri || uri.uri || '';
                 if (!value.trim()) return null;
+                const unreadable = looksLikeCipherString(value);
+                const label = unreadable ? t('txt_decrypt_failed_2') : value;
                 return (
                   <div key={`view-uri-${index}`} className="kv-row">
                     <span className="kv-label">{t('txt_website')}</span>
                     <div className="kv-main">
-                      <strong className="value-ellipsis" title={value}>{value}</strong>
+                      <strong className="value-ellipsis" title={label}>{label}</strong>
                     </div>
-                    <div className="kv-actions">
+                    {!unreadable && <div className="kv-actions">
                       <button type="button" className="btn btn-secondary small" onClick={() => openUri(value)}>
                         <ExternalLink size={14} className="btn-icon" /> {t('txt_open')}
                       </button>
                       <button type="button" className="btn btn-secondary small" onClick={() => copyToClipboard(value)}>
                         <Clipboard size={14} className="btn-icon" /> {t('txt_copy')}
                       </button>
-                    </div>
+                    </div>}
                   </div>
                 );
               })}

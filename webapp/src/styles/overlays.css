@@ -1,5 +1,12 @@
 /* Native <dialog> modal: the element itself is the card, ::backdrop is the scrim.
    The browser supplies the top layer, focus containment, Esc handling and the inert page. */
+
+/* MANDATORY: keep the closed state winning over author `display` values below (the flex/grid
+   layout of variants such as .totp-scan-dialog), or a dialog paints for one frame before showModal(). */
+dialog.dialog-card:not([open]) {
+  display: none;
+}
+
 dialog.dialog-card {
   position: fixed;
   inset: 0;
